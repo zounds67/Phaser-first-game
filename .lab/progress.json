@@ -1,0 +1,72 @@
+{
+  "format": "game-builder-github-progress",
+  "schemaVersion": 1,
+  "courseId": "bomb-gun-v1",
+  "courseTitle": "A gun that pushes bombs",
+  "progress": {
+    "drafts": {
+      "load-shot": "// Load the picture assets/shot.png with the nickname 'shot'.\nthis.load.image('shot', 'assets/shot.png')\n",
+      "shot-group": "// Make the group of shots, without gravity, and keep it in shots.\nshots = this.physics.add.group({allowGravity: false});",
+      "facing": "// Remember which way he faces: -1 for left, 1 for right.\nif (player.body.velocity.x == 160)\n    {\n        facing = 1\n    }\nif (player.body.velocity.x == -160)\n    {\n        facing = -1\n    }    ",
+      "fire": "// Space fires a shot the way he faces.\nif (Phaser.Input.Keyboard.JustDown(cursors.space) == true)\n{\n    shot = shots.create(player.x,player.y, 'shot');\n    shot.setVelocityX(facing*500);\n}\n\n\n    \n",
+      "overlap": "// When a shot touches a bomb, call pushBomb: shots first, then bombs.\nthis.physics.add.overlap(shots, bombs, pushBomb, null, this)\n",
+      "push": "// Push the bomb the way the shot was going, then switch the shot off.\nbomb.setVelocityX(shot.body.velocity.x)\nshot.disableBody(true, true)\n"
+    },
+    "completed": [
+      "load-shot",
+      "shot-group",
+      "facing",
+      "fire",
+      "overlap",
+      "push"
+    ],
+    "examples": [],
+    "hints": {},
+    "solved": {
+      "load-shot": "self",
+      "shot-group": "self",
+      "facing": "self",
+      "fire": "self",
+      "overlap": "self",
+      "push": "self"
+    },
+    "stars": {
+      "load-shot": {
+        "own": true,
+        "explore": true
+      },
+      "shot-group": {
+        "own": true,
+        "explore": true
+      },
+      "facing": {
+        "own": true,
+        "explore": true
+      },
+      "fire": {
+        "own": true,
+        "explore": true
+      },
+      "overlap": {
+        "own": true,
+        "explore": true
+      },
+      "push": {
+        "own": true,
+        "explore": false
+      }
+    },
+    "working": {
+      "load-shot": "// Load the picture assets/shot.png with the nickname 'shot'.\nthis.load.image('shot', 'assets/shot.png')\n",
+      "shot-group": "// Make the group of shots, without gravity, and keep it in shots.\nshots = this.physics.add.group({allowGravity: false});",
+      "facing": "// Remember which way he faces: -1 for left, 1 for right.\nif (player.body.velocity.x == 160)\n    {\n        facing = 1\n    }\nif (player.body.velocity.x == -160)\n    {\n        facing = -1\n    }    ",
+      "fire": "// Space fires a shot the way he faces.\nif (Phaser.Input.Keyboard.JustDown(cursors.space) == true)\n{\n    shot = shots.create(player.x,player.y, 'shot');\n    shot.setVelocityX(facing*500);\n}\n\n\n    \n",
+      "overlap": "// When a shot touches a bomb, call pushBomb: shots first, then bombs.\nthis.physics.add.overlap(shots, bombs, pushBomb, null, this)\n",
+      "push": "// Push the bomb the way the shot was going, then switch the shot off.\nbomb.setVelocityX(shot.body.velocity.x)\nshot.disableBody(true, true)\n"
+    },
+    "planSeen": false,
+    "tokens": 3,
+    "streak": 0,
+    "unlocked": 5
+  }
+}
