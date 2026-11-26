@@ -55,6 +55,11 @@ var keyC;
 var unlocked = ['dude', 'bunny', 'penguin'];
 var costumeText;
 
+// Ground studio: the grounds in order, which one is on (0 is the first), and the G key.
+var grounds = ['woodland-moss', 'bamboo-grove', 'burrow-earth', 'frozen-lake', 'river-stone', 'coral-lagoon', 'candy-cloud', 'sunny-brick', 'crystal-tech', 'training-arena'];
+var groundIndex = 0;
+var keyG;
+
 var game = new Phaser.Game(config);
 
 // Phaser calls preload first, to load the pictures.
@@ -190,9 +195,14 @@ function create ()
     // Buttons for a phone: touchButtons with your buttons, the biggest first.
     touchButtons({ Jump: 'up', Fire: 'space', Charge: 'shift'  })
 
+
+    // Phone controls 2: Small buttons for the rest
+    // Small buttons on the left: smallButtons with your other keys.
+    smallButtons({Sky: 'B', Costume: 'C', Ground: 'G' })
     makeWardrobe(this);
     keyC = this.input.keyboard.addKey('C');
     costumeText = this.add.text(784, 72, '', { fontSize: '16px', fill: '#000' }).setOrigin(1, 0);
+    keyG = this.input.keyboard.addKey('G');
 }
 
 // Then it calls update again and again, about 60 times a second.
@@ -283,6 +293,18 @@ function update ()
         costume = costumes[costumeIndex];
         chooseSkin(costume)
     }   
+
+    // Ground studio 2: G for the next ground
+    // G puts on the next ground in the list.
+    if (Phaser.Input.Keyboard.JustDown(keyG))
+    {
+        var ground
+        groundIndex = (groundIndex + 1) % grounds.length;
+        ground = grounds[groundIndex];
+        usePlatforms(ground)
+
+    }   
+
 }
 
 // Phaser calls collectStar when the dude touches a star.
@@ -503,6 +525,11 @@ function usePlatforms (id)
     for (var ledge of platforms.getChildren())
     {
         ledge.setTexture(id);
+    }
+    // Which ground is on now (if it’s in the list), so G goes on from it.
+    if (grounds.includes(id))
+    {
+        groundIndex = grounds.indexOf(id);
     }
 }
 
