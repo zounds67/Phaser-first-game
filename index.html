@@ -2,12 +2,38 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>A gun that pushes bombs</title>
-  <style>html, body { margin: 0; background: #000; } canvas { display: block; margin: 0 auto; }</style>
-  <script src="phaser.min.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Your ideas</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+    /* The game in the middle. On a touch screen, the buttons go beside it when the phone is sideways, and under it when it’s upright. */
+    body { display: flex; }
+    #game { flex: 1; min-width: 0; min-height: 0; }
+    .pad { display: none; box-sizing: border-box; gap: 12px; padding: 12px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+    @media (pointer: coarse) { .touch-ready .pad { display: flex; } }
+    .phone-view.touch-ready .pad { display: flex; }
+    #pad-left, #pad-right { width: max(150px, calc((100vw - 133.34vh) / 2)); align-items: flex-end; padding-bottom: 7vh; }
+    #pad-left { order: -1; justify-content: center; }
+    #pad-right { flex-direction: column-reverse; align-items: center; justify-content: flex-start; }
+    @media (orientation: portrait) {
+      body { flex-wrap: wrap; align-content: flex-start; }
+      #game { flex: 0 0 100%; height: min(75vw, 62vh); }
+      #pad-left, #pad-right { order: 1; width: 50%; height: calc(100vh - min(75vw, 62vh)); padding-bottom: 9vh; }
+      #pad-right { flex-direction: row-reverse; flex-wrap: wrap-reverse; align-content: flex-start; justify-content: flex-start; }
+    }
+    .touch-button { border: 2px solid #ffffff70; background: #ffffff2e; color: #fff; font: 700 15px system-ui, sans-serif; touch-action: none; }
+    .touch-button.down { background: #ffffffc0; color: #000; }
+    .touch-button.arrow { width: 64px; height: 96px; border-radius: 18px; font-size: 28px; }
+    .touch-button.round { width: 70px; height: 70px; border-radius: 50%; }
+    .touch-button.b1 { width: 86px; height: 86px; }
+  </style>
 </head>
 <body>
+  <div id="game"></div>
+  <div id="pad-left" class="pad"></div>
+  <div id="pad-right" class="pad"></div>
+  <script src="phaser.min.js"></script>
+  <script src="touch-buttons.js"></script>
   <script src="game.js"></script>
 </body>
 </html>

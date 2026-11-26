@@ -74,6 +74,17 @@ function preload ()
     this.load.spritesheet('bunny', 'assets/skins/bunny.png', { frameWidth: 32, frameHeight: 48 });
     this.load.spritesheet('penguin', 'assets/skins/penguin.png', { frameWidth: 32, frameHeight: 48 });
     this.load.spritesheet('little-dragon', 'assets/skins/little-dragon.png', { frameWidth: 32, frameHeight: 48 });
+    // Ground studio: ten grounds, each 400 × 32 like platform.png.
+    this.load.image('woodland-moss', 'assets/platform-themes/woodland-moss.png');
+    this.load.image('bamboo-grove', 'assets/platform-themes/bamboo-grove.png');
+    this.load.image('burrow-earth', 'assets/platform-themes/burrow-earth.png');
+    this.load.image('frozen-lake', 'assets/platform-themes/frozen-lake.png');
+    this.load.image('river-stone', 'assets/platform-themes/river-stone.png');
+    this.load.image('coral-lagoon', 'assets/platform-themes/coral-lagoon.png');
+    this.load.image('candy-cloud', 'assets/platform-themes/candy-cloud.png');
+    this.load.image('sunny-brick', 'assets/platform-themes/sunny-brick.png');
+    this.load.image('crystal-tech', 'assets/platform-themes/crystal-tech.png');
+    this.load.image('training-arena', 'assets/platform-themes/training-arena.png');
     // Bomb gun 1: A picture for the shots
     // Load the picture assets/shot.png with the nickname 'shot'.
     this.load.image('shot', 'assets/shot.png')
@@ -168,6 +179,16 @@ function create ()
     // Charge shot 2: A charge meter
     // A label for the charge, under the score.
     chargeText = this.add.text(16, 56, 'Charge: 0',  {fontSize: '24px', fill: '#000'})
+
+
+    // Ground studio 1: Choose a ground
+    // Choose the ground: usePlatforms with a ground’s name.
+    usePlatforms('frozen-lake')
+
+
+    // Phone controls 1: Buttons for a phone
+    // Buttons for a phone: touchButtons with your buttons, the biggest first.
+    touchButtons({ Jump: 'up', Fire: 'space', Charge: 'shift'  })
 
     makeWardrobe(this);
     keyC = this.input.keyboard.addKey('C');
@@ -475,5 +496,14 @@ function unlockSkin (id)
     showLocks();
 }
 
+// usePlatforms puts every platform in the ground called id: the ground, the ledges, and any you made. Only the
+// picture changes: where they are, how big they are and what’s solid stay the same.
+function usePlatforms (id)
+{
+    for (var ledge of platforms.getChildren())
+    {
+        ledge.setTexture(id);
+    }
+}
 
 

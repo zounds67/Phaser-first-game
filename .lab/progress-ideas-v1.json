@@ -25,7 +25,9 @@
       "try-on": "// Put the dude in the costume called id.\nprint('Now wearing: ' + name);\nuseSkin (id)",
       "next-costume": "// C puts on the next costume in the list.\nif (Phaser.Input.Keyboard.JustDown(keyC))\n{\n    var costume;\n    costumeIndex = (costumeIndex + 1) % costumes.length;\n    costume = costumes[costumeIndex];\n    chooseSkin(costume)\n}   ",
       "locked": "// A locked costume: say so, and stop here\nif (!isSkinUnlocked(id))\n{\ncostumeText.setText(id + ' locked')\nreturn\n}",
-      "earn": "// At 100 points, the dragon unlocks.\nif (score >= 100)\n{\nunlockSkin('little-dragon');\n}"
+      "earn": "// At 100 points, the dragon unlocks.\nif (score >= 100)\n{\nunlockSkin('little-dragon');\n}",
+      "choose-ground": "// Choose the ground: usePlatforms with a ground’s name.\nusePlatforms('frozen-lake')\n",
+      "touch-buttons": "// Buttons for a phone: touchButtons with your buttons, the biggest first.\ntouchButtons({ Jump: 'up', Fire: 'space', Charge: 'shift'  })\n"
     },
     "completed": [
       "load-shot",
@@ -46,7 +48,8 @@
       "try-on",
       "next-costume",
       "locked",
-      "earn"
+      "earn",
+      "choose-ground"
     ],
     "examples": [],
     "hints": {
@@ -73,7 +76,9 @@
       "try-on": "self",
       "next-costume": "self",
       "locked": "self",
-      "earn": "self"
+      "earn": "self",
+      "choose-ground": "self",
+      "touch-buttons": "self"
     },
     "stars": {
       "load-shot": {
@@ -159,6 +164,14 @@
       "earn": {
         "own": true,
         "explore": true
+      },
+      "choose-ground": {
+        "own": true,
+        "explore": false
+      },
+      "touch-buttons": {
+        "own": true,
+        "explore": true
       }
     },
     "working": {
@@ -182,7 +195,9 @@
       "try-on": "// Put the dude in the costume called id.\nprint('Now wearing: ' + name);\nuseSkin (id)",
       "next-costume": "// C puts on the next costume in the list.\nif (Phaser.Input.Keyboard.JustDown(keyC))\n{\n    var costume;\n    costumeIndex = (costumeIndex + 1) % costumes.length;\n    costume = costumes[costumeIndex];\n    chooseSkin(costume)\n}   ",
       "locked": "// A locked costume: say so, and stop here\nif (!isSkinUnlocked(id))\n{\ncostumeText.setText(id + ' locked')\nreturn\n}",
-      "earn": "// At 100 points, the dragon unlocks.\nif (score >= 100)\n{\nunlockSkin('little-dragon');\n}"
+      "earn": "// At 100 points, the dragon unlocks.\nif (score >= 100)\n{\nunlockSkin('little-dragon');\n}",
+      "choose-ground": "// Choose the ground: usePlatforms with a ground’s name.\nusePlatforms('frozen-lake')\n",
+      "touch-buttons": "// Buttons for a phone: touchButtons with your buttons, the biggest first.\ntouchButtons({ Jump: 'up', Fire: 'space', Charge: 'shift'  })\n"
     },
     "tried": {
       "choose-sky": [
@@ -211,12 +226,18 @@
       ],
       "earn": [
         true
+      ],
+      "choose-ground": [
+        true
+      ],
+      "touch-buttons": [
+        true
       ]
     },
     "planSeen": false,
     "tokens": 8,
-    "streak": 0,
-    "unlocked": 36,
+    "streak": 2,
+    "unlocked": 39,
     "openAll": false
   }
 }
