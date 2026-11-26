@@ -26,9 +26,34 @@ var score = 0;
 var gameOver = false;
 var scoreText;
 
-// A gun that pushes bombs: the group of shots, and the way the dude faces (1 is right, -1 is left).
+// Bomb gun: the group of shots, and the way the dude faces (1 is right, -1 is left).
 var shots;
 var facing = 1;
+
+// Rewards: the sky, kept in a box so it can change colour.
+var sky;
+// The B key, the sky’s colours, and which one it is now (0 is the first).
+var keyB;
+var skyColors = [0xffffff, 0xffb070, 0x6677cc];
+var skyIndex = 0;
+
+
+// Charge shot: how much charge there is, its label, and the group of charged shots.
+var charge = 0;
+var chargeText;
+var bigShots;
+
+
+
+// Costume studio: the costumes, in the wardrobe at the top right, and their pictures there.
+var costumes = ['dude', 'bunny', 'penguin', 'little-dragon'];
+var wardrobe = [];
+// Which costume in the list he has on (0 is the first), and the C key.
+var costumeIndex = 0;
+var keyC;
+// The costumes he can wear, and a label for messages.
+var unlocked = ['dude', 'bunny', 'penguin'];
+var costumeText;
 
 var game = new Phaser.Game(config);
 
@@ -42,8 +67,14 @@ function preload ()
     this.load.image('bomb', 'assets/bomb.png');
     this.load.spritesheet('dude', 'assets/dude.png', { frameWidth: 32, frameHeight: 48 });
 
-    // A gun that pushes bombs
-    // Mission 1: A picture for the shots
+    // Your ideas
+    // Rewards: the robot’s picture, nine frames like the dude’s.
+    this.load.spritesheet('robot', 'assets/robot.png', { frameWidth: 32, frameHeight: 48 });
+    // Costume studio: each costume’s pictures, nine frames like the dude’s.
+    this.load.spritesheet('bunny', 'assets/skins/bunny.png', { frameWidth: 32, frameHeight: 48 });
+    this.load.spritesheet('penguin', 'assets/skins/penguin.png', { frameWidth: 32, frameHeight: 48 });
+    this.load.spritesheet('little-dragon', 'assets/skins/little-dragon.png', { frameWidth: 32, frameHeight: 48 });
+    // Bomb gun 1: A picture for the shots
     // Load the picture assets/shot.png with the nickname 'shot'.
     this.load.image('shot', 'assets/shot.png')
 
@@ -115,15 +146,32 @@ function create ()
 
     this.physics.add.collider(player, bombs, hitBomb, null, this);
 
-    // A gun that pushes bombs
-    // Mission 2: A group for the shots
+    // Your ideas
+    sky = this.children.list.find(thing => thing.texture && thing.texture.key === 'sky');
+    keyB = this.input.keyboard.addKey('B');
+    bigShots = this.physics.add.group({ allowGravity: false });
+    this.physics.add.overlap(bigShots, bombs, blastBomb, null, this);
+    // Bomb gun 2: A group for the shots
     // Make the group of shots, without gravity, and keep it in shots.
     shots = this.physics.add.group({allowGravity: false});
 
-    // Mission 5: When a shot touches a bomb
+    // Bomb gun 5: When a shot touches a bomb
     // When a shot touches a bomb, call pushBomb: shots first, then bombs.
     this.physics.add.overlap(shots, bombs, pushBomb, null, this)
 
+
+    // Rewards 1: A new colour
+    // Give the dude a new colour.
+    player.setTint(0x00FF00)
+
+
+    // Charge shot 2: A charge meter
+    // A label for the charge, under the score.
+    chargeText = this.add.text(16, 56, 'Charge: 0',  {fontSize: '24px', fill: '#000'})
+
+    makeWardrobe(this);
+    keyC = this.input.keyboard.addKey('C');
+    costumeText = this.add.text(784, 72, '', { fontSize: '16px', fill: '#000' }).setOrigin(1, 0);
 }
 
 // Then it calls update again and again, about 60 times a second.
@@ -158,8 +206,8 @@ function update ()
         player.setVelocityY(-330);
     }
 
-    // A gun that pushes bombs
-    // Mission 3: Which way is he facing?
+    // Your ideas
+    // Bomb gun 3: Which way is he facing?
     // Remember which way he faces: -1 for left, 1 for right.
     if (player.body.velocity.x == 160)
         {
@@ -170,7 +218,7 @@ function update ()
             facing = -1
         }    
 
-    // Mission 4: Fire!
+    // Bomb gun 4: Fire!
     // Space fires a shot the way he faces.
     if (Phaser.Input.Keyboard.JustDown(cursors.space) == true)
     {
@@ -181,6 +229,39 @@ function update ()
 
         
 
+
+    // Rewards 5: Choose the sky with B
+    // With 50 points, B chooses the sky.
+    if (Phaser.Input.Keyboard.JustDown(keyB) && score >= 50)
+    {
+        var colorSky;
+        skyIndex = (skyIndex + 1) % skyColors.length;
+        colorSky = skyColors[skyIndex];
+        sky.setTint(colorSky);
+    }   
+
+    // Charge shot 5: A big shot costs 5
+    // With 5 charge, Shift fires a big shot.
+    if (Phaser.Input.Keyboard.JustDown(cursors.shift) && charge >= 5)
+    {
+    var big;
+    big = bigShots.create(player.x, player.y, 'shot');
+    big.setVelocityX(500 * facing); 
+    big.setScale(2);
+    charge -= 5;
+    chargeText.setText('Charge: ' + charge)
+    }
+
+
+    // Costume studio 2: C for the next costume
+    // C puts on the next costume in the list.
+    if (Phaser.Input.Keyboard.JustDown(keyC))
+    {
+        var costume;
+        costumeIndex = (costumeIndex + 1) % costumes.length;
+        costume = costumes[costumeIndex];
+        chooseSkin(costume)
+    }   
 }
 
 // Phaser calls collectStar when the dude touches a star.
@@ -215,6 +296,45 @@ function collectStar (player, star)
         bomb.setCollideWorldBounds(true);
         bomb.setVelocity(Phaser.Math.Between(-200, 200), 20);
     }
+
+    // Your ideas
+    // Rewards 2: A sunset at 50 points
+    // At 50 points, a sunset sky.
+    if (score >= 50 == true)
+    {
+    sky.setTint(0xFF5500)
+    }
+
+    // Rewards 3: Night at 100 points
+    // At 100 sky.setTint(color)
+    if (score >= 100 == true)
+    {
+    sky.setTint(0x6677cc)
+    }
+
+    // Rewards 4: A robot skin at 150 points
+    if (score >= 150 == true)
+    {// At 150 points, the robot skin.
+    useRobot()
+    }
+
+
+    // Charge shot 1: Stars charge it up
+    // Each star adds 1 to charge.
+    charge += 1
+
+
+    // Charge shot 3: The meter keeps up
+    // Show the new charge.
+    chargeText.setText('Charge:' + charge)
+
+
+    // Costume studio 4: Earn the dragon
+    // At 100 points, the dragon unlocks.
+    if (score >= 100)
+    {
+    unlockSkin('little-dragon');
+    }
 }
 
 // Phaser calls hitBomb when a bomb hits the dude.
@@ -232,10 +352,128 @@ function hitBomb (player, bomb)
 // Phaser calls pushBomb when a shot touches a bomb.
 function pushBomb (shot, bomb)
 {
-    // Mission 6: Push the bomb away
+    // Bomb gun 6: Push the bomb away
     // Push the bomb the way the shot was going, then switch the shot off.
     bomb.setVelocityX(shot.body.velocity.x)
     shot.disableBody(true, true)
 
 }
+
+// useRobot swaps the dude for the robot: its picture, and the walk animations made again from its frames.
+function useRobot ()
+{
+    // Only the dude becomes the robot: not the robot again, and not a costume he chose in the Costume studio.
+    if (player.texture.key !== 'dude')
+    {
+        return;
+    }
+    var anims = player.scene.anims;
+    anims.remove('left');
+    anims.remove('turn');
+    anims.remove('right');
+    anims.create({ key: 'left', frames: anims.generateFrameNumbers('robot', { start: 0, end: 3 }), frameRate: 10, repeat: -1 });
+    anims.create({ key: 'turn', frames: [ { key: 'robot', frame: 4 } ], frameRate: 20 });
+    anims.create({ key: 'right', frames: anims.generateFrameNumbers('robot', { start: 5, end: 8 }), frameRate: 10, repeat: -1 });
+    player.setTexture('robot', 4);
+}
+
+// Phaser calls blastBomb when a charged shot touches a bomb.
+function blastBomb (shot, bomb)
+{
+    // Charge shot 6: Destroy it, or freeze it?
+    // Destroy the bomb, or freeze it. Then switch the shot off.
+    bomb.setVelocity(0, 0);
+    bomb.body.moves = false;
+    bomb.setTint(0x99ddff);
+    shot.disableBody(true, true)
+}
+
+
+
+// The wardrobe: a picture of each costume at the top right. Clicking one calls chooseSkin with its name.
+function makeWardrobe (scene)
+{
+    var x = 800 - 40 * costumes.length;
+    for (var id of costumes)
+    {
+        var picture = scene.add.image(x, 40, id, 4).setInteractive();
+        picture.costume = id;
+        // In here, this is the picture that was clicked.
+        picture.on('pointerdown', function ()
+        {
+            chooseSkin(this.costume);
+            // C goes on from the costume he has on now (a locked one stays off).
+            costumeIndex = costumes.indexOf(player.texture.key);
+        });
+        wardrobe.push(picture);
+        x += 40;
+    }
+    showLocks();
+}
+
+// useSkin puts the dude in a costume: its picture, and the walk animations made again from its frames, like useRobot.
+function useSkin (id)
+{
+    var anims = player.scene.anims;
+    anims.remove('left');
+    anims.remove('turn');
+    anims.remove('right');
+    anims.create({ key: 'left', frames: anims.generateFrameNumbers(id, { start: 0, end: 3 }), frameRate: 10, repeat: -1 });
+    anims.create({ key: 'turn', frames: [ { key: id, frame: 4 } ], frameRate: 20 });
+    anims.create({ key: 'right', frames: anims.generateFrameNumbers(id, { start: 5, end: 8 }), frameRate: 10, repeat: -1 });
+    player.setTexture(id, 4);
+    // A costume has its own colours, so the tint from Rewards comes off.
+    player.clearTint();
+}
+
+// The wardrobe calls chooseSkin with the name of the costume that was clicked.
+function chooseSkin (id)
+{
+    // Costume studio 3: Locked costumes
+    // A locked costume: say so, and stop here
+    if (!isSkinUnlocked(id))
+    {
+    costumeText.setText(id + ' locked')
+    return
+    }
+    // Costume studio 1: Try on a costume
+    // Put the dude in the costume called id.
+    print('Now wearing: ' + name);
+    useSkin (id)
+}
+
+// isSkinUnlocked gives back true when the costume called id is in the list unlocked, and false when it isn’t.
+function isSkinUnlocked (id)
+{
+    return unlocked.includes(id);
+}
+
+// showLocks makes the pictures of the locked costumes dark.
+function showLocks ()
+{
+    for (var picture of wardrobe)
+    {
+        if (isSkinUnlocked(picture.costume))
+        {
+            picture.clearTint();
+        }
+        else
+        {
+            picture.setTint(0x333333);
+        }
+    }
+}
+
+// unlockSkin adds a costume to the list unlocked, says so, and lights up its picture. It doesn’t put it on.
+function unlockSkin (id)
+{
+    if (!unlocked.includes(id))
+    {
+        unlocked.push(id);
+        costumeText.setText('You can wear a new costume!');
+    }
+    showLocks();
+}
+
+
 

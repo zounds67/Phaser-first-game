@@ -1,0 +1,222 @@
+{
+  "format": "game-builder-github-progress",
+  "schemaVersion": 1,
+  "courseId": "ideas-v1",
+  "courseTitle": "Your ideas",
+  "progress": {
+    "drafts": {
+      "load-shot": "// Load the picture assets/shot.png with the nickname 'shot'.\nthis.load.image('shot', 'assets/shot.png')\n",
+      "shot-group": "// Make the group of shots, without gravity, and keep it in shots.\nshots = this.physics.add.group({allowGravity: false});",
+      "facing": "// Remember which way he faces: -1 for left, 1 for right.\nif (player.body.velocity.x == 160)\n    {\n        facing = 1\n    }\nif (player.body.velocity.x == -160)\n    {\n        facing = -1\n    }    ",
+      "fire": "// Space fires a shot the way he faces.\nif (Phaser.Input.Keyboard.JustDown(cursors.space) == true)\n{\n    shot = shots.create(player.x,player.y, 'shot');\n    shot.setVelocityX(facing*500);\n}\n\n\n    \n",
+      "overlap": "// When a shot touches a bomb, call pushBomb: shots first, then bombs.\nthis.physics.add.overlap(shots, bombs, pushBomb, null, this)\n",
+      "push": "// Push the bomb the way the shot was going, then switch the shot off.\nbomb.setVelocityX(shot.body.velocity.x)\nshot.disableBody(true, true)\n",
+      "new-colour": "// Give the dude a new colour.\nplayer.setTint(0x00FF00)\n",
+      "sunset": "// At 50 points, a sunset sky.\nif (score >= 50 == true)\n{\nsky.setTint(0xFF5500)\n}",
+      "night": "// At 100 sky.setTint(color)\nif (score >= 100 == true)\n{\nsky.setTint(0x6677cc)\n}",
+      "robot-skin": "if (score >= 150 == true)\n{// At 150 points, the robot skin.\nuseRobot()\n}\n",
+      "choose-sky": "// With 50 points, B chooses the sky.\nif (Phaser.Input.Keyboard.JustDown(keyB) && score >= 50)\n{\n    var colorSky;\n    skyIndex = (skyIndex + 1) % skyColors.length;\n    colorSky = skyColors[skyIndex];\n    sky.setTint(colorSky);\n}   ",
+      "charge-up": "// Each star adds 1 to charge.\ncharge += 1\n",
+      "charge-meter": "// A label for the charge, under the score.\nchargeText = this.add.text(16, 56, 'Charge: 0',  {fontSize: '24px', fill: '#000'})\n",
+      "meter-shows": "// Show the new charge.\nchargeText.setText('Charge:' + charge)\n",
+      "charged-shot": "// With 5 charge, Shift fires a big shot.\nif (Phaser.Input.Keyboard.JustDown(cursors.shift) && charge >= 5)\n{\nvar big;\nbig = bigShots.create(player.x, player.y, 'shot');\nbig.setVelocityX(500 * facing); \nbig.setScale(2);\ncharge = 0;\n\n}\n",
+      "charge-cost": "// With 5 charge, Shift fires a big shot.\nif (Phaser.Input.Keyboard.JustDown(cursors.shift) && charge >= 5)\n{\nvar big;\nbig = bigShots.create(player.x, player.y, 'shot');\nbig.setVelocityX(500 * facing); \nbig.setScale(2);\ncharge -= 5;\nchargeText.setText('Charge: ' + charge)\n}\n",
+      "blast": "// Destroy the bomb, or freeze it. Then switch the shot off.\nbomb.setVelocity(0, 0);\nbomb.body.moves = false;\nbomb.setTint(0x99ddff);\nshot.disableBody(true, true)",
+      "try-on": "// Put the dude in the costume called id.\nprint('Now wearing: ' + name);\nuseSkin (id)",
+      "next-costume": "// C puts on the next costume in the list.\nif (Phaser.Input.Keyboard.JustDown(keyC))\n{\n    var costume;\n    costumeIndex = (costumeIndex + 1) % costumes.length;\n    costume = costumes[costumeIndex];\n    chooseSkin(costume)\n}   ",
+      "locked": "// A locked costume: say so, and stop here\nif (!isSkinUnlocked(id))\n{\ncostumeText.setText(id + ' locked')\nreturn\n}",
+      "earn": "// At 100 points, the dragon unlocks.\nif (score >= 100)\n{\nunlockSkin('little-dragon');\n}"
+    },
+    "completed": [
+      "load-shot",
+      "shot-group",
+      "facing",
+      "fire",
+      "overlap",
+      "push",
+      "sunset",
+      "robot-skin",
+      "choose-sky",
+      "charge-up",
+      "charge-meter",
+      "meter-shows",
+      "charged-shot",
+      "charge-cost",
+      "blast",
+      "try-on",
+      "next-costume",
+      "locked",
+      "earn"
+    ],
+    "examples": [],
+    "hints": {
+      "locked": 1
+    },
+    "solved": {
+      "load-shot": "self",
+      "shot-group": "self",
+      "facing": "self",
+      "fire": "self",
+      "overlap": "self",
+      "push": "self",
+      "new-colour": "self",
+      "sunset": "self",
+      "night": "self",
+      "robot-skin": "self",
+      "choose-sky": "self",
+      "charge-up": "self",
+      "charge-meter": "self",
+      "meter-shows": "self",
+      "charged-shot": "self",
+      "charge-cost": "self",
+      "blast": "self",
+      "try-on": "self",
+      "next-costume": "self",
+      "locked": "self",
+      "earn": "self"
+    },
+    "stars": {
+      "load-shot": {
+        "own": true,
+        "explore": true
+      },
+      "shot-group": {
+        "own": true,
+        "explore": true
+      },
+      "facing": {
+        "own": true,
+        "explore": true
+      },
+      "fire": {
+        "own": true,
+        "explore": true
+      },
+      "overlap": {
+        "own": true,
+        "explore": true
+      },
+      "push": {
+        "own": true,
+        "explore": false
+      },
+      "new-colour": {
+        "own": true,
+        "explore": true
+      },
+      "sunset": {
+        "own": true,
+        "explore": true
+      },
+      "night": {
+        "own": true,
+        "explore": true
+      },
+      "robot-skin": {
+        "own": true,
+        "explore": true
+      },
+      "choose-sky": {
+        "own": true,
+        "explore": false
+      },
+      "charge-up": {
+        "own": true,
+        "explore": false
+      },
+      "charge-meter": {
+        "own": true,
+        "explore": false
+      },
+      "meter-shows": {
+        "own": true,
+        "explore": false
+      },
+      "charged-shot": {
+        "own": true,
+        "explore": false
+      },
+      "charge-cost": {
+        "own": true,
+        "explore": false
+      },
+      "blast": {
+        "own": true,
+        "explore": true
+      },
+      "try-on": {
+        "own": true,
+        "explore": true
+      },
+      "next-costume": {
+        "own": true,
+        "explore": false
+      },
+      "locked": {
+        "own": true,
+        "explore": false
+      },
+      "earn": {
+        "own": true,
+        "explore": true
+      }
+    },
+    "working": {
+      "load-shot": "// Load the picture assets/shot.png with the nickname 'shot'.\nthis.load.image('shot', 'assets/shot.png')\n",
+      "shot-group": "// Make the group of shots, without gravity, and keep it in shots.\nshots = this.physics.add.group({allowGravity: false});",
+      "facing": "// Remember which way he faces: -1 for left, 1 for right.\nif (player.body.velocity.x == 160)\n    {\n        facing = 1\n    }\nif (player.body.velocity.x == -160)\n    {\n        facing = -1\n    }    ",
+      "fire": "// Space fires a shot the way he faces.\nif (Phaser.Input.Keyboard.JustDown(cursors.space) == true)\n{\n    shot = shots.create(player.x,player.y, 'shot');\n    shot.setVelocityX(facing*500);\n}\n\n\n    \n",
+      "overlap": "// When a shot touches a bomb, call pushBomb: shots first, then bombs.\nthis.physics.add.overlap(shots, bombs, pushBomb, null, this)\n",
+      "push": "// Push the bomb the way the shot was going, then switch the shot off.\nbomb.setVelocityX(shot.body.velocity.x)\nshot.disableBody(true, true)\n",
+      "new-colour": "// Give the dude a new colour.\nplayer.setTint(0x00FF00)\n",
+      "sunset": "// At 50 points, a sunset sky.\nif (score >= 50 == true)\n{\nsky.setTint(0xFF5500)\n}",
+      "night": "// At 100 sky.setTint(color)\nif (score >= 100 == true)\n{\nsky.setTint(0x6677cc)\n}",
+      "robot-skin": "if (score >= 150 == true)\n{// At 150 points, the robot skin.\nuseRobot()\n}\n",
+      "choose-sky": "// With 50 points, B chooses the sky.\nif (Phaser.Input.Keyboard.JustDown(keyB) && score >= 50)\n{\n    var colorSky;\n    skyIndex = (skyIndex + 1) % skyColors.length;\n    colorSky = skyColors[skyIndex];\n    sky.setTint(colorSky);\n}   ",
+      "charge-up": "// Each star adds 1 to charge.\ncharge += 1\n",
+      "charge-meter": "// A label for the charge, under the score.\nchargeText = this.add.text(16, 56, 'Charge: 0',  {fontSize: '24px', fill: '#000'})\n",
+      "meter-shows": "// Show the new charge.\nchargeText.setText('Charge:' + charge)\n",
+      "charged-shot": "// With 5 charge, Shift fires a big shot.\nif (Phaser.Input.Keyboard.JustDown(cursors.shift) && charge >= 5)\n{\nvar big;\nbig = bigShots.create(player.x, player.y, 'shot');\nbig.setVelocityX(500 * facing); \nbig.setScale(2);\ncharge = 0;\n\n}\n",
+      "charge-cost": "// With 5 charge, Shift fires a big shot.\nif (Phaser.Input.Keyboard.JustDown(cursors.shift) && charge >= 5)\n{\nvar big;\nbig = bigShots.create(player.x, player.y, 'shot');\nbig.setVelocityX(500 * facing); \nbig.setScale(2);\ncharge -= 5;\nchargeText.setText('Charge: ' + charge)\n}\n",
+      "blast": "// Destroy the bomb, or freeze it. Then switch the shot off.\nbomb.setVelocity(0, 0);\nbomb.body.moves = false;\nbomb.setTint(0x99ddff);\nshot.disableBody(true, true)",
+      "try-on": "// Put the dude in the costume called id.\nprint('Now wearing: ' + name);\nuseSkin (id)",
+      "next-costume": "// C puts on the next costume in the list.\nif (Phaser.Input.Keyboard.JustDown(keyC))\n{\n    var costume;\n    costumeIndex = (costumeIndex + 1) % costumes.length;\n    costume = costumes[costumeIndex];\n    chooseSkin(costume)\n}   ",
+      "locked": "// A locked costume: say so, and stop here\nif (!isSkinUnlocked(id))\n{\ncostumeText.setText(id + ' locked')\nreturn\n}",
+      "earn": "// At 100 points, the dragon unlocks.\nif (score >= 100)\n{\nunlockSkin('little-dragon');\n}"
+    },
+    "tried": {
+      "choose-sky": [
+        true,
+        true,
+        true
+      ],
+      "charged-shot": [
+        true
+      ],
+      "charge-cost": [
+        true
+      ],
+      "blast": [
+        true
+      ],
+      "try-on": [
+        true
+      ],
+      "next-costume": [
+        true
+      ],
+      "locked": [
+        true,
+        true
+      ],
+      "earn": [
+        true
+      ]
+    },
+    "planSeen": false,
+    "tokens": 8,
+    "streak": 0,
+    "unlocked": 36,
+    "openAll": false
+  }
+}
